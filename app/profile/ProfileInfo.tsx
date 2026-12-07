@@ -30,9 +30,11 @@ export default function ProfileInfo() {
   useEffect(() => {
     if (!currentUser) return;
 
+    const user = currentUser;
+
     async function fetchFavorites() {
       try {
-        const data = await client.findUserFavorites(currentUser._id, 5);
+        const data = await client.findUserFavorites(user._id, 5);
         setFavorites(data);
       } catch (error) {
         console.error("Failed to fetch favorites:", error);
@@ -42,13 +44,13 @@ export default function ProfileInfo() {
     }
 
     async function fetchReviews() {
-      if (currentUser.role === "author") {
+      if (user.role === "author") {
         setLoadingReviews(false);
         return;
       }
 
       try {
-        const data = await client.findUserReviews(currentUser._id, 6);
+        const data = await client.findUserReviews(user._id, 6);
         setReviews(data);
       } catch (error) {
         console.error("Failed to fetch reviews:", error);
@@ -59,7 +61,7 @@ export default function ProfileInfo() {
 
     async function fetchFollowers() {
       try {
-        const data = await client.findFollowersById(currentUser._id);
+        const data = await client.findFollowersById(user._id);
         setFollowers(data);
       } catch (error) {
         console.error("Failed to fetch followers:", error);
@@ -68,7 +70,7 @@ export default function ProfileInfo() {
 
     async function fetchFollowing() {
       try {
-        const data = await client.findFollowingById(currentUser._id);
+        const data = await client.findFollowingById(user._id);
         setFollowing(data);
       } catch (error) {
         console.error("Failed to fetch following:", error);
@@ -76,13 +78,13 @@ export default function ProfileInfo() {
     }
 
     async function fetchCommunityBooks() {
-      if (currentUser.role !== "author") {
+      if (user.role !== "author") {
         setLoadingCommunityBooks(false);
         return;
       }
 
       try {
-        const data = await client.findCommunityBooksByAuthor(currentUser._id);
+        const data = await client.findCommunityBooksByAuthor(user._id);
         setCommunityBooks(data);
       } catch (error) {
         console.error("Failed to fetch community books:", error);

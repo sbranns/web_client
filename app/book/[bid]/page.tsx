@@ -1,0 +1,28 @@
+import { Suspense } from "react";
+import BookDetails from "./BookDetails";
+import Link from "next/link";
+import BookSearch from "@/app/components/BookSearch";
+import Navigation from "@/app/components/Navigation";
+
+export default function BookPage({
+  params,
+}: {
+  params: Promise<{ bid: string }>;
+}) {
+  return (
+    <div>
+      <header className="bg-[#354C43] pb-5">
+        <Navigation />
+        <div className="flex justify-center p-1">
+          <Link href="/home" className="text-4xl font-serif text-[#F0EBDD]">
+            Bookshelf
+          </Link>
+        </div>
+        <BookSearch />
+      </header>
+      <Suspense fallback={<p className="text-[#B7C4AE]">Loading book...</p>}>
+        <BookDetails params={params} />
+      </Suspense>
+    </div>
+  );
+}

@@ -7,6 +7,7 @@ const axiosWithCredentials = axios.create({
   timeout: 3000000,
 });
 
+// created this to see if I could increase the time it gave me to fetch books, cuz I was having issues.
 const axiosInstance = axios.create({
   timeout: 3000000,
 });
@@ -132,6 +133,11 @@ export const deleteReview = async (reviewId: string) => {
 
 // Users
 
+export const findAllUsers = async () => {
+  const { data } = await axiosWithCredentials.get(`${USERS_API}`);
+  return data;
+};
+
 export const findUserById = async (userId: string) => {
   const { data } = await axiosInstance.get(`${USERS_API}/${userId}`);
 
@@ -213,6 +219,8 @@ export const updateProfile = async (
   return response.data;
 };
 
+// followers
+
 export const findFollowersById = async (userId: string) => {
   const { data } = await axiosInstance.get(`${USERS_API}/${userId}/followers`);
 
@@ -281,10 +289,7 @@ export const deleteCommunityBook = async (bookId: string) => {
   await axiosWithCredentials.delete(`${COMMUNITY_BOOKS_API}/${bookId}`);
 };
 
-export const findAllUsers = async () => {
-  const { data } = await axiosWithCredentials.get(`${USERS_API}`);
-  return data;
-};
+// Watchlist
 
 export const addToWatchlist = async (userId: string) => {
   const { data } = await axiosWithCredentials.post(
@@ -301,6 +306,8 @@ export const removeFromWatchlist = async (userId: string) => {
 
   return data;
 };
+
+// Critic
 
 export const updateTopCritic = async (userId: string, isTopCritic: boolean) => {
   const { data } = await axiosWithCredentials.put(

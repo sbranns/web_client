@@ -11,15 +11,18 @@ export default async function BookDetails({
 }) {
   const { bid } = await params;
 
+  // load book and reviews
   const book: Book = await client.findBookById(bid);
   const reviews: Review[] = await client.findReviewsByBookId(bid);
 
+  // try to find author
   const authorKey = book.authors?.[0]?.author?.key;
   const author = authorKey ? await client.getAuthorById(authorKey) : null;
 
   const authorName =
     author?.name ?? book.author_name?.join(", ") ?? "Unknown author";
 
+  // check if description is in object or just string
   const description =
     typeof book.description === "string"
       ? book.description
@@ -36,6 +39,7 @@ export default async function BookDetails({
       <div className="max-w-5xl mx-auto bg-[#403A32] rounded-2xl p-8 shadow-lg">
         <div className="flex flex-col md:flex-row gap-10 items-center md:items-start">
           <div className="shrink-0">
+            {/* cover */}
             <img
               src={coverUrl}
               alt={book.title}
@@ -45,8 +49,9 @@ export default async function BookDetails({
 
           <div className="flex flex-col gap-4 text-[#F0EBDD]">
             <div className="flex items-center justify-between gap-4">
+              {/* title */}
               <h1 className="text-4xl font-serif">{book.title}</h1>
-
+              {/* favorite button */}
               <FavoriteButton
                 bookKey={book.key}
                 bookTitle={book.title}
@@ -54,7 +59,7 @@ export default async function BookDetails({
                 bookAuthor={authorName}
               />
             </div>
-
+            {/* author, date, description */}
             <p className="text-lg text-[#B7C4AE]">By {authorName}</p>
 
             <p className="text-sm text-[#B7C4AE]">
@@ -69,7 +74,7 @@ export default async function BookDetails({
           </div>
         </div>
       </div>
-
+      {/* review form and reviews */}
       <BookReviews
         bid={bid}
         author={authorName}

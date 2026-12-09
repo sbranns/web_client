@@ -13,7 +13,7 @@ export default function ReviewCard({
   onDelete?: (reviewId: string) => void;
 }) {
   const { currentUser } = useAccountContext();
-
+  // check book type since this determines link and book cover
   const isCommunityBook = review.bookType === "community";
 
   const bookId = isCommunityBook
@@ -24,6 +24,7 @@ export default function ReviewCard({
     ? `/community-book/${bookId}`
     : `/book/${bookId}`;
 
+  // determine if user can delete it
   const canDelete =
     currentUser?.role === "admin" ||
     (currentUser?.role === "critic" && currentUser._id === review.user_id);
@@ -49,6 +50,7 @@ export default function ReviewCard({
 
   return (
     <div className="flex gap-5 p-5 bg-[#403A32] text-[#F0EBDD] rounded-xl w-full">
+      {/* cover */}
       <Link href={bookUrl} className="shrink-0">
         <img
           src={coverUrl}
@@ -59,7 +61,7 @@ export default function ReviewCard({
           className="w-24 h-36 object-contain rounded-md"
         />
       </Link>
-
+      {/* title and author */}
       <div className="flex flex-col flex-1 min-w-0">
         <Link
           href={bookUrl}
@@ -69,7 +71,7 @@ export default function ReviewCard({
         </Link>
 
         <p className="text-sm text-[#B7C4AE]">By {review.book_author}</p>
-
+        {/* rating */}
         <div className="flex items-center gap-2 mt-2">
           <div className="flex text-lg">
             {[1, 2, 3, 4, 5].map((star) => (
@@ -86,9 +88,9 @@ export default function ReviewCard({
 
           <span className="text-sm text-[#B7C4AE]">{review.rating}/5</span>
         </div>
-
+        {/* review */}
         <p className="text-sm mt-3 line-clamp-3">{review.review}</p>
-
+        {/* user and date */}
         <div className="flex-col items-center mt-3">
           <Link
             href={`/profile/${review.user_id}`}
@@ -101,7 +103,7 @@ export default function ReviewCard({
             {new Date(review.date_posted).toLocaleDateString()}
           </p>
         </div>
-
+        {/* delete */}
         {canDelete && (
           <button
             onClick={handleDelete}

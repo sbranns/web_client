@@ -17,11 +17,11 @@ export default function FollowersReviews() {
     async function fetchReviews() {
       try {
         if (!currentUser) return null;
-
+        // get user follows
         const following: User[] = await client.findFollowingById(
           currentUser._id,
         );
-
+        // get at most five reviews from each following
         const followingReviews = await Promise.all(
           following.map(async (user) => {
             const userReviews = await client.findUserReviews(user._id, 5);
@@ -31,7 +31,7 @@ export default function FollowersReviews() {
         );
 
         const allReviews: Review[] = followingReviews.flat();
-
+        // recents first
         allReviews.sort(
           (a, b) =>
             new Date(b.date_posted).getTime() -
@@ -52,20 +52,6 @@ export default function FollowersReviews() {
       setLoading(false);
     }
   }, [currentUser]);
-
-  async function handleDelete(reviewId: string) {
-    if (!confirm("Are you sure you want to delete this review?")) {
-      return;
-    }
-
-    try {
-      await client.deleteReview(reviewId);
-
-      setReviews(reviews.filter((review) => review._id !== reviewId));
-    } catch (error) {
-      console.error("Failed to delete review:", error);
-    }
-  }
 
   if (!currentUser) {
     return null;

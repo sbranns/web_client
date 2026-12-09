@@ -7,6 +7,7 @@ import Navigation from "../components/Navigation";
 export default function AdminDashboard() {
   const { currentUser } = useAccountContext();
 
+  // safeguards
   if (!currentUser) {
     return (
       <div className="min-h-screen bg-[#263B35] flex items-center justify-center text-[#F0EBDD]">
@@ -26,9 +27,11 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-[#263B35] text-[#F0EBDD]">
       <header className="bg-[#354C43] pb-5">
+        {/* top navigation links */}
         <Navigation />
 
         <div className="flex justify-center p-1">
+          {/* logo */}
           <Link href="/home" className="text-4xl font-serif">
             Bookshelf
           </Link>
@@ -40,11 +43,8 @@ export default function AdminDashboard() {
       <main className="max-w-7xl mx-auto px-5 py-12">
         <div className="mb-8">
           <h1 className="text-3xl font-serif text-[#F0EBDD]">Administration</h1>
-          <p className="text-[#B7C4AE] mt-2">
-            Manage Bookshelf and its community.
-          </p>
         </div>
-
+        {/* two main links */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Link
             href="/admin/users"

@@ -19,6 +19,7 @@ export default function AdminUsers() {
 
   useEffect(() => {
     async function fetchUsers() {
+      // must be logged in and admin
       if (!currentUser) {
         router.replace("/login");
         return;
@@ -29,6 +30,7 @@ export default function AdminUsers() {
         return;
       }
 
+      // check to see if user has watchlist else empty
       setWatchlist(currentUser.watchlist ?? []);
 
       try {
@@ -45,9 +47,11 @@ export default function AdminUsers() {
   }, [currentUser, router]);
 
   async function handleWatchlist(userId: string) {
+    // check if user is in watchlist
     const isOnWatchlist = watchlist.includes(userId);
 
     try {
+      // add or remove from watchlist
       if (isOnWatchlist) {
         await client.removeFromWatchlist(userId);
         setWatchlist((prev) => prev.filter((id) => id !== userId));
@@ -64,6 +68,7 @@ export default function AdminUsers() {
     try {
       await client.updateTopCritic(userId, !isTopCritic);
 
+      // find user and update their isTopCritic attribute
       setUsers((prev) =>
         prev.map((user) =>
           user._id === userId && user.role === "critic"
@@ -76,6 +81,7 @@ export default function AdminUsers() {
     }
   }
 
+  // if role is all, get all. else if watchlist, get watchlist. else filter by specific role.
   const filteredUsers =
     role === "all"
       ? users
@@ -86,9 +92,11 @@ export default function AdminUsers() {
   return (
     <div className="min-h-screen bg-[#263B35] text-[#F0EBDD]">
       <header className="bg-[#354C43] pb-5">
+        {/* top navigation links */}
         <Navigation />
 
         <div className="flex justify-center p-1">
+          {/* logo */}
           <Link href="/home" className="text-4xl font-serif text-[#F0EBDD]">
             Bookshelf
           </Link>
@@ -110,6 +118,7 @@ export default function AdminUsers() {
             <h1 className="text-3xl font-serif mt-3">Manage Users</h1>
           </div>
 
+          {/* filter by role or watchlist */}
           <select
             value={role}
             onChange={(e) => setRole(e.target.value)}
@@ -122,7 +131,7 @@ export default function AdminUsers() {
             <option value="watchlist">Watchlist</option>
           </select>
         </div>
-
+        {/* users table */}
         {loading ? (
           <p className="text-[#B7C4AE]">Loading users...</p>
         ) : filteredUsers.length === 0 ? (

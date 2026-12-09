@@ -14,6 +14,7 @@ export default function CommunityBookCard({ book }: { book: CommunityBook }) {
   useEffect(() => {
     async function fetchAuthor() {
       try {
+        // gets book same way we get user cuz every community book author is a user
         const data = await client.findUserById(book.authorId);
         setAuthor(data);
       } catch (error) {
@@ -31,13 +32,14 @@ export default function CommunityBookCard({ book }: { book: CommunityBook }) {
         className="flex flex-col flex-1 min-h-0"
       >
         <div className="w-full h-48 flex-shrink-0 flex items-center justify-center mb-3">
+          {/* book cover */}
           <img
             src={coverUrl}
             alt={book.title}
             className="max-h-full max-w-full object-contain rounded-md"
           />
         </div>
-
+        {/* title, author, date */}
         <div className="flex flex-col gap-1 min-h-0">
           <h3 className="font-bold text-[#F0EBDD] text-base leading-snug line-clamp-2">
             {book.title}
@@ -60,6 +62,7 @@ export default function CommunityBookCard({ book }: { book: CommunityBook }) {
         </Link>
       )}
 
+      {/* favorite button */}
       <div className="mt-auto pt-3 flex justify-center">
         <FavoriteButton
           bookKey={book._id}

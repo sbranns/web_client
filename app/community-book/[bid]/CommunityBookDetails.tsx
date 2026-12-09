@@ -13,12 +13,14 @@ export default async function CommunityBookDetails({
 }) {
   const { bid } = await params;
 
+  // load different book info
   const book: CommunityBook = await client.findCommunityBookById(bid);
   const author: User = await client.findUserById(book.authorId);
   const reviews: Review[] = await client.findReviewsByBookId(bid, "community");
 
   const coverUrl = book.coverImage || "/images/no-cover.png";
 
+  // check if author user displays their full name and use it
   const authorName =
     author.showName && (author.firstName || author.lastName)
       ? `${author.firstName || ""} ${author.lastName || ""}`.trim()
@@ -29,6 +31,7 @@ export default async function CommunityBookDetails({
       <div className="max-w-5xl mx-auto bg-[#403A32] rounded-2xl p-8 shadow-lg">
         <div className="flex flex-col md:flex-row gap-10 items-center md:items-start">
           <div className="shrink-0">
+            {/* cover */}
             <img
               src={coverUrl}
               alt={book.title}
@@ -36,8 +39,10 @@ export default async function CommunityBookDetails({
             />
           </div>
 
+          {/* book details/info */}
           <div className="flex flex-col gap-4 text-[#F0EBDD] flex-1 min-w-0">
             <div className="flex items-center justify-between gap-4">
+              {/* title */}
               <div className="flex items-center gap-3 min-w-0">
                 <h1 className="text-4xl font-serif">{book.title}</h1>
 
@@ -45,7 +50,7 @@ export default async function CommunityBookDetails({
                   Community Book
                 </span>
               </div>
-
+              {/* favorite button */}
               <div className="shrink-0">
                 <FavoriteButton
                   bookKey={book._id}
@@ -57,7 +62,7 @@ export default async function CommunityBookDetails({
                 />
               </div>
             </div>
-
+            {/* author, date. description */}
             <Link
               href={`/profile/${author._id}`}
               className="text-lg text-[#B7C4AE] hover:text-[#C18B65] transition-colors"
@@ -81,6 +86,7 @@ export default async function CommunityBookDetails({
         </div>
       </div>
 
+      {/* review form and reviews */}
       <BookReviews
         bid={bid}
         author={authorName}

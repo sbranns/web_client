@@ -52,7 +52,6 @@ export default function Signin() {
         </div>
       </header>
 
-      {/* Signup Form Container */}
       <main className="max-w-7xl mx-auto px-5 py-12">
         <div className="max-w-xl pb-10 mx-auto bg-[#403A32] rounded-2xl p-8 shadow-lg min-h-[500px]">
           <form className="text-center flex flex-col gap-4" onSubmit={signin}>

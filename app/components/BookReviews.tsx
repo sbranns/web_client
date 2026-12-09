@@ -39,7 +39,7 @@ export default function BookReviews({
   return (
     <div className="max-w-5xl mx-auto mt-14">
       <h2 className="text-3xl font-serif text-[#F0EBDD] mb-6">Reviews</h2>
-
+      {/* review input */}
       <div className="p-4">
         <ReviewForm
           bid={bid}
@@ -50,10 +50,11 @@ export default function BookReviews({
           bookType={bookType}
         />
       </div>
-
+      {/* display reviews. Not using ReviewCard cuz slightly different info and layout */}
       <div className="flex flex-col gap-4 p-5 bg-[#354C43] rounded-2xl max-h-[600px] overflow-y-auto">
         {reviews.length > 0 ? (
           reviews.map((review) => {
+            //determine if can be deleted
             const canDelete =
               currentUser?.role === "admin" ||
               (currentUser?.role === "critic" &&
@@ -65,13 +66,14 @@ export default function BookReviews({
                 className="bg-[#403A32] text-[#F0EBDD] rounded-xl p-5"
               >
                 <div className="flex justify-between items-center gap-4">
+                  {/* username */}
                   <Link
                     href={`/profile/${review.user_id}`}
                     className="font-semibold text-[#C18B65] hover:underline"
                   >
                     {review.username}
                   </Link>
-
+                  {/* star rating */}
                   <div className="flex items-center gap-2">
                     <div className="flex text-lg">
                       {[1, 2, 3, 4, 5].map((star) => (
@@ -92,14 +94,14 @@ export default function BookReviews({
                     </span>
                   </div>
                 </div>
-
+                {/* review text */}
                 <p className="mt-3 leading-relaxed">{review.review}</p>
-
+                {/* date */}
                 <div className="flex justify-between items-center mt-4">
                   <span className="text-xs text-[#B7C4AE]">
                     {new Date(review.date_posted).toLocaleDateString()}
                   </span>
-
+                  {/* delete */}
                   {canDelete && (
                     <button
                       onClick={() => handleDelete(review._id)}

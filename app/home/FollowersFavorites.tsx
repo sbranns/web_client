@@ -20,10 +20,11 @@ export default function FollowersFavorite() {
       if (!currentUser) return null;
 
       try {
+        // get following
         const following: User[] = await client.findFollowingById(
           currentUser._id,
         );
-
+        // get at most 5 favorites from each following user
         const allFavorites = await Promise.all(
           following.map(async (user) => {
             const userFavorites = await client.findUserFavorites(user._id, 5);
@@ -35,6 +36,7 @@ export default function FollowersFavorite() {
           }),
         );
 
+        // recents first
         const sortedFavorites = allFavorites
           .flat()
           .sort(

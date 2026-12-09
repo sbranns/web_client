@@ -13,13 +13,17 @@ export default function Home() {
 
   return (
     <div id="top" className="flex flex-col min-h-screen pb-10">
+      {/* heading */}
       <HomeHeader />
 
       <div className="w-full max-w-7xl mx-auto mt-14 px-5">
+        {/* body */}
+        
         <PopularBooks />
 
         <RecentCommunityBooks />
 
+        {/* for signed in users */}
         {currentUser && (
           <>
             <FollowersReviews />

@@ -14,7 +14,7 @@ export default function RecentCommunityBooks() {
       try {
         const data = await client.findAllCommunityBooks();
 
-        // Most recently published first
+        // put it in order with recents first
         const sortedBooks = data.sort(
           (a, b) =>
             new Date(b.datePublished).getTime() -
@@ -39,6 +39,7 @@ export default function RecentCommunityBooks() {
       </h2>
 
       <div className="book-scrollbar flex gap-3 overflow-x-auto p-5 bg-[#E8E2D3] rounded-2xl">
+        {/* show loading ot display community books */}
         {loading ? (
           <p className="py-5 text-[#263B35]">Loading community books...</p>
         ) : books.length > 0 ? (

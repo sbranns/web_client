@@ -5,6 +5,7 @@ import FavoriteButton from "./FavoriteButton";
 import Link from "next/link";
 
 export default function FavoriteCard({ favorite }: { favorite: Favorite }) {
+  // determine if community or regular book to handle link and book cover
   const isCommunityBook = favorite.bookType === "community";
 
   const bookId = isCommunityBook
@@ -25,6 +26,7 @@ export default function FavoriteCard({ favorite }: { favorite: Favorite }) {
     <div className="w-56 h-[380px] flex-shrink-0 flex flex-col bg-[#403A32] rounded-xl p-4 shadow-lg hover:bg-[#51483D] hover:scale-[1.02] transition-all duration-200">
       <Link href={bookUrl} className="flex flex-col flex-1 min-h-0">
         <div className="w-full h-48 flex-shrink-0 flex items-center justify-center mb-3">
+          {/* cover */}
           <img
             src={coverUrl}
             alt={favorite.bookTitle}
@@ -32,6 +34,7 @@ export default function FavoriteCard({ favorite }: { favorite: Favorite }) {
           />
         </div>
 
+        {/* title, author, date */}
         <div className="flex flex-col gap-1 min-h-0">
           <h2
             className="text-base font-bold text-[#F0EBDD] leading-snug line-clamp-2"
@@ -52,7 +55,8 @@ export default function FavoriteCard({ favorite }: { favorite: Favorite }) {
           </p>
         </div>
       </Link>
-
+      
+      {/* favorite button */}
       <div className="mt-auto pt-3 flex justify-center">
         <FavoriteButton
           bookKey={favorite.bookKey}

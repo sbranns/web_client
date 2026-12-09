@@ -29,11 +29,12 @@ export default function FavoriteButton({
     if (!currentUser) return;
 
     const checkFavorite = async () => {
+      // determines if favorited or not
       setLoading(true);
 
       try {
         const favorites = await client.findUserFavorites(currentUser._id);
-
+        // check favorited books and see if the book id/type matches
         const alreadyFavorited = favorites.some(
           (favorite: Favorite) =>
             favorite.bookKey === bookKey &&
@@ -57,6 +58,7 @@ export default function FavoriteButton({
     setLoading(true);
 
     try {
+      // add or remove favorite
       if (isFavorite) {
         await client.removeFavorite(currentUser._id, bookKey, bookType);
         setIsFavorite(false);

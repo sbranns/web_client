@@ -29,6 +29,7 @@ export default function PopularBooks() {
     <div>
       <h2 className="text-2xl font-serif pb-3">Popular Books</h2>
       <div className="book-scrollbar flex gap-3 overflow-x-auto p-5 bg-[#403A32] rounded-2xl">
+        {/* show loading or display books */}
         {loading ? (
           <p className="py-5">Loading books...</p>
         ) : books.length > 0 ? (

@@ -22,6 +22,7 @@ export default function AdminReviews() {
 
   useEffect(() => {
     async function fetchReviews() {
+      // must be logged in and admin
       if (!currentUser) {
         router.replace("/login");
         return;
@@ -48,23 +49,25 @@ export default function AdminReviews() {
     fetchReviews();
   }, [currentUser, router]);
 
+  // filter reviews
   const filteredReviews = reviews
     .filter((review) => {
       const searchTerm = search.toLowerCase();
-
+      // check if username, title, or review text includes search term
       const matchesSearch =
         review.username.toLowerCase().includes(searchTerm) ||
         review.book_title.toLowerCase().includes(searchTerm) ||
         review.review.toLowerCase().includes(searchTerm);
-
+      // check if matches rating
       const matchesRating =
         rating === "all" || review.rating === Number(rating);
-
+      // check if matches watchlist filter
       const matchesWatchlist =
         !watchlistOnly || watchlist.includes(review.user_id);
-
+      // if all pass, include review
       return matchesSearch && matchesRating && matchesWatchlist;
     })
+    // recents first
     .sort(
       (a, b) =>
         new Date(b.date_posted).getTime() - new Date(a.date_posted).getTime(),
@@ -100,9 +103,11 @@ export default function AdminReviews() {
   return (
     <div className="min-h-screen bg-[#263B35] text-[#F0EBDD]">
       <header className="bg-[#354C43] pb-5">
+        {/* top navigation links */}
         <Navigation />
 
         <div className="flex justify-center p-1">
+          {/* logo */}
           <Link href="/home" className="text-4xl font-serif">
             Bookshelf
           </Link>
@@ -121,13 +126,10 @@ export default function AdminReviews() {
           </Link>
 
           <h1 className="text-3xl font-serif mt-3">Manage Reviews</h1>
-
-          <p className="text-[#B7C4AE] mt-2">
-            Search and moderate reviews posted by the community.
-          </p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 mb-8">
+          {/* text filter */}
           <input
             type="text"
             placeholder="Search by username, book, or review..."
@@ -135,7 +137,7 @@ export default function AdminReviews() {
             onChange={(e) => setSearch(e.target.value)}
             className="flex-1 bg-[#354C43] text-[#F0EBDD] border border-[#52695E] rounded-lg px-4 py-3 focus:outline-none focus:border-[#C18B65]"
           />
-
+          {/* rating filter */}
           <select
             value={rating}
             onChange={(e) => setRating(e.target.value)}
@@ -148,7 +150,7 @@ export default function AdminReviews() {
             <option value="2">2 Stars</option>
             <option value="1">1 Star</option>
           </select>
-
+          {/* watchlist filter */}
           <label className="flex items-center gap-2 text-sm text-[#B7C4AE]">
             <input
               type="checkbox"
@@ -161,7 +163,8 @@ export default function AdminReviews() {
         </div>
 
         {error && <p className="text-red-300 mb-4">{error}</p>}
-
+        
+        {/* display reviews */}
         {loading ? (
           <p className="text-[#B7C4AE]">Loading reviews...</p>
         ) : filteredReviews.length === 0 ? (
@@ -171,7 +174,7 @@ export default function AdminReviews() {
             {filteredReviews.map((review) => (
               <div
                 key={review._id}
-                className="bg-[#354C43] rounded-xl p-6 shadow-lg hover:bg-[#40594E] transition-colors duration-200"
+                className="bg-[#403A32] rounded-xl p-6 shadow-lg hover:bg-[#51483D] transition-colors duration-200"
               >
                 <div className="flex flex-col sm:flex-row justify-between gap-4">
                   <div>
